@@ -1,0 +1,7 @@
+{
+  "name": "The Gem of Memorias",
+  "description": "A retro pixelated RPG digital story game with branching choices, animated boomerang characters, tactical battles, and multiple endings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

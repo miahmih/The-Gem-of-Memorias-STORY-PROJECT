@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .font-pixel {
+    font-family: 'Press Start 2P', monospace;
+  }
+  .font-silkscreen {
+    font-family: 'Silkscreen', cursive, sans-serif;
+  }
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Retro Pixel Border styles */
+.rpg-box {
+  background-color: rgba(15, 23, 42, 0.95);
+  border: 4px solid #38bdf8;
+  box-shadow: 
+    inset 0 0 0 2px #0284c7,
+    0 0 0 2px #0f172a,
+    0 8px 24px rgba(0, 0, 0, 0.8);
+}
+
+.rpg-box-gold {
+  background-color: rgba(24, 24, 27, 0.96);
+  border: 4px solid #eab308;
+  box-shadow: 
+    inset 0 0 0 2px #ca8a04,
+    0 0 0 2px #000000,
+    0 8px 28px rgba(0, 0, 0, 0.9);
+}
+
+.rpg-box-emerald {
+  background-color: rgba(6, 30, 20, 0.96);
+  border: 4px solid #10b981;
+  box-shadow: 
+    inset 0 0 0 2px #059669,
+    0 0 0 2px #022c22,
+    0 8px 28px rgba(0, 0, 0, 0.9);
+}
+
+.rpg-box-crimson {
+  background-color: rgba(40, 10, 15, 0.96);
+  border: 4px solid #ef4444;
+  box-shadow: 
+    inset 0 0 0 2px #b91c1c,
+    0 0 0 2px #450a0a,
+    0 8px 28px rgba(0, 0, 0, 0.9);
+}
+
+/* Boomerang animation: continuous cycle back and forth */
+@keyframes boomerang-float {
+  0% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-5px) rotate(0.8deg) scale(1.015);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0deg) scale(1.03);
+  }
+  75% {
+    transform: translateY(-4px) rotate(-0.8deg) scale(1.015);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+}
+
+.animate-boomerang {
+  animation: boomerang-float 2.2s ease-in-out infinite alternate;
+}
+
+.animate-boomerang-slow {
+  animation: boomerang-float 3.4s ease-in-out infinite alternate;
+}
+
+.animate-boomerang-fast {
+  animation: boomerang-float 1.2s ease-in-out infinite alternate;
+}
+
+/* Monster idle breathing */
+@keyframes monster-shiver {
+  0% {
+    transform: scale(1) translateY(0);
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.4));
+  }
+  50% {
+    transform: scale(1.04, 0.98) translateY(-4px);
+    filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.6));
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.4));
+  }
+}
+
+.animate-monster-idle {
+  animation: monster-shiver 2.5s ease-in-out infinite;
+}
+
+/* Scanlines overlay */
+.scanlines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+/* Text glow */
+.emerald-glow {
+  text-shadow: 0 0 12px rgba(16, 185, 129, 0.8), 0 0 24px rgba(52, 211, 153, 0.5);
+}
+
+.gold-glow {
+  text-shadow: 0 0 12px rgba(234, 179, 8, 0.8), 0 0 24px rgba(250, 204, 21, 0.5);
+}
+
+.crimson-glow {
+  text-shadow: 0 0 12px rgba(239, 68, 68, 0.8), 0 0 24px rgba(248, 113, 113, 0.5);
+}
+
+@keyframes mist-drift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-mist-drift {
+  animation: mist-drift 28s linear infinite;
+}
+
